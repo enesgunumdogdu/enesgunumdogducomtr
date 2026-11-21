@@ -12,28 +12,22 @@ export const person = {
   role: 'Software Engineer',
   roleLine: 'Software engineer',
   currentPosition: { title: 'Assistant Software Engineer', company: 'Huawei' },
-  // Never rendered as visible text; assembled from parts so the plain address
-  // isn't sitting in the bundle for scrapers.
-  get email() { return ['enesgunumdogdu0', 'gmail.com'].join('@') },
-  get emailHref() { return `mailto:${this.email}` },
   location: 'İstanbul, TR', // short form (nav sheet, footer, meta)
   locationLong: 'İstanbul, Turkey', // Contact location block
   replyTime: 'Reply usually under 24 hours',
 }
 
 // Order = display order. `id` doubles as the icon key (GitHub / LinkedIn /
-// YouTube via @mui/icons-material or inline SVG; Email via MailOutline).
+// YouTube via @mui/icons-material or inline SVG).
 export const socials = [
   { id: 'github', label: 'GitHub', handle: 'enesgunumdogdu', href: 'https://github.com/enesgunumdogdu' },
   { id: 'linkedin', label: 'LinkedIn', handle: 'in/enesgunumdogdu', href: 'https://www.linkedin.com/in/enesgunumdogdu/' },
   { id: 'youtube', label: 'YouTube', handle: '@enesgunumdogdu', href: 'https://youtube.com/@enesgunumdogdu' },
 ]
 
-// Contact page list (Email + the three socials), matches Contact.jsx socialLinks.
-export const contactLinks = [
-  { id: 'email', label: 'Email', handle: 'Email me', href: person.emailHref },
-  ...socials,
-]
+// Contact page "Find me elsewhere" list. Email is intentionally not listed:
+// people reach out through the contact form only.
+export const contactLinks = socials
 
 export const githubProfile = socials[0].href
 export const youtubeChannel = socials[2].href
@@ -291,7 +285,7 @@ export const experiences = [
 export const closingCta = {
   label: 'Contact',
   title: "Let's talk",
-  lede: 'Questions about my work, feedback on a video, or a conversation about mobile, backend or algorithms. My inbox is open',
+  lede: 'Questions about my work, feedback on a video, or a conversation about mobile, backend or algorithms. Send me a message',
   reply: person.replyTime, // 'Reply usually under 24 hours'
 }
 

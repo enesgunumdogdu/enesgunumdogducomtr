@@ -1,9 +1,9 @@
-import { person, closingCta } from '../../data/site'
+import { closingCta } from '../../data/site'
 import Button from './Button'
 
 // The closing call-to-action at the end of Home, About and Work, set on a
-// full-bleed graphite band: a large "Let's talk", the lede, then "Email me"
-// (mailto) and "Contact form" (/contact).
+// full-bleed graphite band: a large "Let's talk", the lede, then a button to
+// the contact form (/contact).
 //
 //   <ClosingCTA />
 //   <ClosingCTA index="04" title="Custom title" lede="Custom lede." />
@@ -32,11 +32,8 @@ function ClosingCTA({ title = closingCta.title, lede, id = 'closing-title', inde
         <div className="closing-cta__row">
           <p className="closing-cta__lede">{ledeNode}</p>
           <div className="closing-cta__actions">
-            <Button href={person.emailHref} variant="accent">
-              Email me
-            </Button>
-            <Button to="/contact" variant="ghost">
-              Contact form
+            <Button to="/contact" variant="accent">
+              Send a message
             </Button>
           </div>
         </div>

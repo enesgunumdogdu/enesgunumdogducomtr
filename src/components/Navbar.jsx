@@ -227,9 +227,9 @@ function Navbar() {
             </nav>
 
             <div className="menu-sheet__footer">
-              <a href={person.emailHref} className="text-link break-anywhere menu-sheet__email">
-                Email me
-              </a>
+              <Link to="/contact" className="text-link menu-sheet__contact" onClick={() => close(false)}>
+                Send a message
+              </Link>
               <ul className="menu-sheet__socials">
                 {socials.map((s) => (
                   <li key={s.id}>

@@ -207,7 +207,7 @@
   border-top: 1px solid var(--border-light);
 }
 
-.menu-sheet .menu-sheet__email {
+.menu-sheet .menu-sheet__contact {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);

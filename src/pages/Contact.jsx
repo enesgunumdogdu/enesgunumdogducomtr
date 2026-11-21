@@ -61,7 +61,6 @@ function Contact() {
   const [captchaValue, setCaptchaValue] = useState(null)
   const [captchaError, setCaptchaError] = useState('')
   const [compact, setCompact] = useState(getCompact)
-  const [copied, setCopied] = useState(false)
 
   const recaptchaRef = useRef(null)
   const successRef = useRef(null)
@@ -159,15 +158,6 @@ function Contact() {
     setSentTo(null)
   }
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(person.email)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-  }
-
   const describedBy = (field, extra) =>
     [errors[field] && touched[field] ? `${field}-error` : null, extra].filter(Boolean).join(' ') || undefined
 
@@ -184,39 +174,15 @@ function Contact() {
           id="contact-title"
           label="Contact"
           title="Say hello."
-          lede="Questions about an app, a video or something on this site. I read every message and reply myself."
+          lede="Questions about an app, a video or something on this site? Send a message with the form. I read every message and reply myself."
         />
 
         <div className="contact-layout">
-          {/* ---------- Direct channels ---------- */}
-          <div className="contact-direct">
-            <h2 className="contact-h2">Email me</h2>
-            <p className="contact-lead">
-              Best way to reach me: email. I usually reply within a day, faster if the project sounds
-              interesting.
-            </p>
-
-            <p className="contact-email">
-              <ExternalLink href={person.emailHref} className="text-link break-anywhere">
-                Send an email
-              </ExternalLink>
-            </p>
-            <div className="contact-copy">
-              <Button variant="secondary" onClick={copyEmail}>
-                {copied ? 'Copied' : 'Copy address'}
-              </Button>
-              <span className="visually-hidden" aria-live="polite">
-                {copied ? 'Email address copied to clipboard' : ''}
-              </span>
-            </div>
-          </div>
-
           {/* ---------- Elsewhere + facts (after the form on mobile) ---------- */}
           <div className="contact-elsewhere">
             <h2 className="contact-h2">Find me elsewhere.</h2>
             <ul className="contact-links" aria-label="Contact links">
-              {/* Email is the big link above; the list keeps the three socials. */}
-              {contactLinks.filter((link) => link.id !== 'email').map((link) => (
+              {contactLinks.map((link) => (
                 <li key={link.id}>
                   <ExternalLink href={link.href} className="contact-link" newTabHint>
                     <span className="contact-link__label">{link.label}</span>
@@ -421,11 +387,8 @@ function Contact() {
                   <div className="field field--full">
                     {status === 'error' && (
                       <div role="alert" className="form-feedback form-feedback--error contact-error">
-                        Couldn't send your message. Your text is still here — try again, or{' '}
-                        <ExternalLink href={person.emailHref} className="text-link break-anywhere">
-                          email me directly
-                        </ExternalLink>
-                        .
+                        Couldn't send your message. Your text is still here, so please try again in a
+                        moment.
                       </div>
                     )}
                     <Button

@@ -50,11 +50,6 @@ function Footer() {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href={person.emailHref} className="site-footer__link">
-                    Email
-                  </a>
-                </li>
               </ul>
             </div>
 
