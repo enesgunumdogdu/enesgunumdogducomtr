@@ -125,9 +125,9 @@ export const apps = [
     languages: 19,
     pullquote: 'Invitation maker with 3D & artistic designs.',
     description:
-      'Invitations for weddings, birthdays and every celebration, made in a minute. 22 designs, free to start, two one-time purchases and no subscription. 19 languages.',
+      'Invitations for weddings, birthdays and every celebration, made in a minute. 22 designs with 3D and artistic styles. 19 languages.',
     summary:
-      'Invitation maker with 3D & artistic designs. Weddings, birthdays and every celebration, made in a minute. 22 designs, no subscription.',
+      'Invitation maker with 3D & artistic designs. Weddings, birthdays and every celebration, made in a minute. 22 designs.',
     tags: ['Swift', 'SwiftUI'],
     appStoreUrl: 'https://apps.apple.com/tr/app/davetly-invitation-maker/id6823938078',
     githubUrl: null,
@@ -177,7 +177,7 @@ export const apps = [
     languages: 5,
     pullquote: 'Strategy on real maps, and nobody waits for a turn.',
     description:
-      'Strategy game of conquest on real maps: everyone gives orders in secret, at the same time. World, Europe, Istanbul and Riga maps, bots or up to ten friends, 52 augments, no ads.',
+      'Strategy game of conquest on real maps: everyone gives orders in secret, at the same time. World, Europe, Istanbul and Riga maps, play bots offline or up to ten friends, 52 augments.',
     summary:
       'Strategy game of conquest on real maps. Everyone orders in secret, at the same time. Play bots offline or up to ten friends.',
     tags: ['Strategy', 'Multiplayer', '3D'],
