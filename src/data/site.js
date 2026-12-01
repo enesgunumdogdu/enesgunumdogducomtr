@@ -151,9 +151,9 @@ export const apps = [
     languages: 19,
     pullquote: 'Photo editor with hand-crafted presets.',
     description:
-      'Photo editor for iPhone and iPad with hand-crafted presets. Your photos never leave your device: no account, no watermark. Lumora Pro monthly or lifetime. 19 languages.',
+      'Photo editor for iPhone and iPad. 32 hand-crafted presets, 19 manual tools and full-resolution export. Your photos never leave your device: no account, no watermark. 19 languages.',
     summary:
-      'Photo editor with hand-crafted presets. Edits stay on your device, no account and no watermark. Lumora Pro monthly or lifetime.',
+      'Photo editor with 32 hand-crafted presets and 19 manual tools. Edits stay on your device, no account and no watermark.',
     tags: ['Swift', 'SwiftUI'],
     appStoreUrl: 'https://apps.apple.com/tr/app/lumora-photo-editor-filters/id6832055930',
     githubUrl: null,
