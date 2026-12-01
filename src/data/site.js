@@ -53,10 +53,12 @@ export const navLinks = [
   - tags        : stack tags (shown on the Work page).
   - Presentation: side projects. Live apps link their App Store page
     (`href`/`linkLabel`, rendered as a store button); open-source ones link
-    their source. `legal` routes must stay reachable (Work page cards).
+    their source. `legal` routes are reached by URL only, never linked
+    from the site.
   - status      : 'live' | 'oss' | 'soon' → .status--live/.status--oss/.status--soon
   - tint        : flat light field behind the icon; color = sampled icon average.
-  - legal       : routes of the in-app privacy/terms pages (URLs are a contract).
+  - legal       : routes of the in-app privacy/terms pages (URLs are a contract);
+                  null when the app hosts its own (Territory Tactics).
 */
 export const apps = [
   {
@@ -75,9 +77,9 @@ export const apps = [
     summary:
       '7 animated character themes, full-screen video wallpapers, multi-location tracking. 19 languages.',
     tags: ['Swift', 'SwiftUI'],
-    appStoreUrl: 'https://apps.apple.com/tr/app/cartoon-weather-fun-forecast/id6757344541',
+    appStoreUrl: 'https://apps.apple.com/tr/app/cartoon-weather-live-forecast/id6757344541',
     githubUrl: null,
-    href: 'https://apps.apple.com/tr/app/cartoon-weather-fun-forecast/id6757344541',
+    href: 'https://apps.apple.com/tr/app/cartoon-weather-live-forecast/id6757344541',
     linkLabel: 'View on the App Store',
     color: '#74B2E4',
     tint: '#EEF5FB',
@@ -101,9 +103,9 @@ export const apps = [
     summary:
       'Real-time season tracker with moon phases, solstice countdowns, and stunning widgets. 5 themes, 85+ countries.',
     tags: ['Swift', 'SwiftUI', 'WidgetKit'],
-    appStoreUrl: 'https://apps.apple.com/us/app/seasons-solstice-tracker/id6758998537',
+    appStoreUrl: 'https://apps.apple.com/us/app/seasons-year-progress-widget/id6758998537',
     githubUrl: null,
-    href: 'https://apps.apple.com/us/app/seasons-solstice-tracker/id6758998537',
+    href: 'https://apps.apple.com/us/app/seasons-year-progress-widget/id6758998537',
     linkLabel: 'View on the App Store',
     color: '#816B30',
     tint: '#EFEDE6',
@@ -138,6 +140,55 @@ export const apps = [
       privacy: '/davetly-privacy-policy',
       terms: '/davetly-terms-of-use',
     },
+  },
+  {
+    id: 'lumora',
+    name: 'Lumora',
+    icon: '/logos/opt/lumora.webp',
+    platform: 'iOS',
+    status: 'live',
+    statusLabel: 'Live',
+    languages: 19,
+    pullquote: 'Photo editor with hand-crafted presets.',
+    description:
+      'Photo editor for iPhone and iPad with hand-crafted presets. Your photos never leave your device: no account, no watermark. Lumora Pro monthly or lifetime. 19 languages.',
+    summary:
+      'Photo editor with hand-crafted presets. Edits stay on your device, no account and no watermark. Lumora Pro monthly or lifetime.',
+    tags: ['Swift', 'SwiftUI'],
+    appStoreUrl: 'https://apps.apple.com/tr/app/lumora-photo-editor-filters/id6832055930',
+    githubUrl: null,
+    href: 'https://apps.apple.com/tr/app/lumora-photo-editor-filters/id6832055930',
+    linkLabel: 'View on the App Store',
+    color: '#CDA972',
+    tint: '#F3EEE6',
+    legal: {
+      appName: 'Lumora',
+      privacy: '/lumora-privacy-policy',
+      terms: '/lumora-terms-of-use',
+    },
+  },
+  {
+    id: 'territory-tactics',
+    name: 'Territory Tactics',
+    icon: '/logos/opt/territory-tactics.webp',
+    platform: 'iOS', // iPhone, iPad and Mac
+    status: 'live',
+    statusLabel: 'Live',
+    languages: 5,
+    pullquote: 'Strategy on real maps, and nobody waits for a turn.',
+    description:
+      'Strategy game of conquest on real maps: everyone gives orders in secret, at the same time. World, Europe, Istanbul and Riga maps, bots or up to ten friends, 52 augments, no ads.',
+    summary:
+      'Strategy game of conquest on real maps. Everyone orders in secret, at the same time. Play bots offline or up to ten friends.',
+    tags: ['Strategy', 'Multiplayer', '3D'],
+    appStoreUrl: 'https://apps.apple.com/tr/app/territory-tactics-map-war/id6821051211',
+    githubUrl: null,
+    href: 'https://apps.apple.com/tr/app/territory-tactics-map-war/id6821051211',
+    linkLabel: 'View on the App Store',
+    color: '#F14448', // the red arrow; the parchment average sits too close to Lumora's brass
+    tint: '#FEECED',
+    // Privacy and terms live on territorytactics.com, not on this site.
+    legal: null,
   },
   {
     id: 'magnetify',
@@ -191,41 +242,7 @@ export const apps = [
       terms: '/nsai-terms-of-use',
     },
   },
-  {
-    id: 'lumora',
-    name: 'Lumora',
-    icon: '/logos/opt/lumora.webp',
-    platform: 'iOS',
-    // In development; switch to 'live' and set appStoreUrl/href once it is on
-    // the App Store: https://apps.apple.com/app/id6832055930
-    status: 'soon',
-    statusLabel: 'Soon',
-    languages: 19,
-    pullquote: 'Photo editor with hand-crafted presets.',
-    description:
-      'Photo editor for iPhone and iPad with hand-crafted presets. Your photos never leave your device: no account, no watermark. Lumora Pro monthly or lifetime. 19 languages.',
-    summary:
-      'Photo editor with hand-crafted presets. Edits stay on your device, no account and no watermark. Lumora Pro monthly or lifetime.',
-    tags: ['Swift', 'SwiftUI'],
-    appStoreUrl: null,
-    githubUrl: null,
-    href: null,
-    linkLabel: null,
-    color: '#CDA972',
-    tint: '#F3EEE6',
-    legal: {
-      appName: 'Lumora',
-      privacy: '/lumora-privacy-policy',
-      terms: '/lumora-terms-of-use',
-    },
-  },
 ]
-
-// Flat list for the footer "Legal" group / sitemap.
-export const legalPages = apps.flatMap((app) => [
-  { appId: app.id, appName: app.legal.appName, kind: 'privacy', label: 'Privacy', to: app.legal.privacy },
-  { appId: app.id, appName: app.legal.appName, kind: 'terms', label: 'Terms', to: app.legal.terms },
-])
 
 // Work history, newest first — single source for About (full timeline) and
 // Home (experiences.slice(0, 3)). Logos are the optimized /logos/opt copies;

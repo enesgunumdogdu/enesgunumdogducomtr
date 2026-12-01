@@ -192,7 +192,7 @@ function Home() {
         <div className="home-subhead-row">
           <h3 className="home-subhead">Side projects</h3>
           <Link to="/projects#side-projects" className="text-link text-link--quiet home-subhead-link">
-            Details, privacy and terms
+            Details
           </Link>
         </div>
         <div className="app-grid">

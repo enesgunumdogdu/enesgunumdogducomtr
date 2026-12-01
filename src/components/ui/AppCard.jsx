@@ -1,10 +1,9 @@
-import { Link } from 'react-router-dom'
 import { TagList } from './Tag'
 
 // Side-project card shared by Home and Work. The card field is tinted with
 // the app's own colour (sampled from its icon in site.js). Live apps get an
-// App Store button, open-source ones a source button; `showLegal` adds the
-// privacy policy and terms of use links (Work page).
+// App Store button, open-source ones a source button. Privacy and terms pages
+// are reached by URL only (App Store listings link them), never from the site.
 
 function StoreGlyph() {
   return (
@@ -21,7 +20,7 @@ function StoreGlyph() {
   )
 }
 
-function AppCard({ app, long = false, showLegal = false, headingLevel = 'h3' }) {
+function AppCard({ app, long = false, headingLevel = 'h3' }) {
   const Heading = headingLevel
   const titleId = `app-card-${app.id}`
   const kind = app.appStoreUrl ? 'store' : 'source'
@@ -69,20 +68,6 @@ function AppCard({ app, long = false, showLegal = false, headingLevel = 'h3' }) 
           )}
         </div>
 
-        {showLegal && (
-          <ul className="app-card__legal" aria-label={`${app.name} legal pages`}>
-            <li>
-              <Link to={app.legal.privacy} className="text-link text-link--quiet">
-                Privacy policy
-              </Link>
-            </li>
-            <li>
-              <Link to={app.legal.terms} className="text-link text-link--quiet">
-                Terms of use
-              </Link>
-            </li>
-          </ul>
-        )}
       </div>
     </article>
   )

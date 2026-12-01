@@ -832,6 +832,9 @@ textarea.field-input {
   .app-grid > * { grid-column: span 2; }
   .app-grid > :nth-child(-n + 2) { grid-column: span 3; }
   .app-grid > :nth-child(-n + 2) .app-icon.app-card__icon { width: 112px; height: 112px; }
+  /* Two cards left over after the rows of three: split the last row in halves. */
+  .app-grid > :nth-last-child(2):nth-child(3n),
+  .app-grid > :last-child:nth-child(3n + 4) { grid-column: span 3; }
 }
 
 .app-card {
@@ -908,20 +911,6 @@ textarea.field-input {
   font-size: var(--fs-small);
   font-weight: 500;
   color: var(--text-muted);
-}
-
-.app-card__legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
-  list-style: none;
-  font-size: var(--fs-small);
-}
-
-.app-card__legal a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
 }
 
 @media (hover: hover) {

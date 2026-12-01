@@ -68,7 +68,7 @@ function LegalBlock({ block, isPrivacy }) {
 
 function LegalPage({ kind, appName, effectiveDate, lastUpdated, intro, sections }) {
   const isPrivacy = kind.toLowerCase().includes('privacy')
-  const app = apps.find((a) => a.legal.appName === appName)
+  const app = apps.find((a) => a.legal?.appName === appName)
   const sibling = app
     ? isPrivacy
       ? { to: app.legal.terms, label: 'Terms of Use' }

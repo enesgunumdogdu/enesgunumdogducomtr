@@ -1,9 +1,8 @@
 import { AppCard, SectionHeader } from '../../components/ui'
 import { apps } from '../../data/site'
 
-// Side projects on the Work page: the shared app card, with each app's
-// privacy policy and terms of use linked (app review and users rely on
-// these URLs). Live apps link their App Store page.
+// Side projects on the Work page: the shared app card in its long form.
+// Live apps link their App Store page.
 
 function FeaturedApps() {
   return (
@@ -11,11 +10,11 @@ function FeaturedApps() {
       <SectionHeader
         title="Side projects."
         id="apps-title"
-        lede="Small apps I make in my own time, each with its own privacy policy and terms."
+        lede="Small apps I make in my own time."
       />
       <div className="app-grid">
         {apps.map((app) => (
-          <AppCard key={app.id} app={app} long showLegal />
+          <AppCard key={app.id} app={app} long />
         ))}
       </div>
     </section>

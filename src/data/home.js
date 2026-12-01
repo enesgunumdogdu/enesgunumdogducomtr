@@ -26,7 +26,7 @@ export const lanes = [
     id: 'apps',
     area: 'Mobile & apps',
     title: 'Small apps with a point of view.',
-    body: 'Native apps and desktop tools I build in my own time: a weather app with cartoon characters, a season tracker, an invitation maker, a window manager.',
+    body: 'Native apps and desktop tools I build in my own time: a weather app with cartoon characters, a season tracker, an invitation maker, a photo editor, a strategy game on real maps, a window manager.',
     tags: ['Mobile', 'Native UI', 'Widgets'],
   },
   {
