@@ -16,13 +16,21 @@ function LumoraPrivacyPolicy() {
           items: [
             'Choosing Photos: Photos are chosen with the iOS system photo picker. The App receives only the photos you pick and does not ask for read access to your photo library.',
             'Your Edits: The original of each photo you pick is copied into the App\'s private storage on your device, together with your edit settings, so that you can re-open and change an edit later. These copies are never uploaded to us, never sent to a cloud service, and never sent to analytics.',
-            'Saving to Photos: Edited photos are saved to your Photos library only when you tap Save. For this the App asks only for add-only access, which lets it add photos but not read your library.'
+            'Saving to Photos: Edited photos are saved to your Photos library when you tap Save, and camera shots are saved there automatically unless you turn off "Also save to Photos" in Settings. For this the App asks only for add-only access, which lets it add photos but not read your library.'
           ]
         },
         {
-          subtitle: '1.2 Automatically Collected Information',
+          subtitle: '1.2 Camera',
           items: [
-            'Usage Data: We use Google Firebase Analytics to collect anonymous product events, such as that a preset was applied, an export was completed, the purchase screen was viewed, or a purchase was started or completed. This data never contains your photos or any personal information.',
+            'Camera Access: The App uses the camera only while the in-app camera is open, so that you can take photos with a film look shown live in the viewfinder. Camera access is requested by iOS the first time you open the camera and can be turned off at any time in Settings.',
+            'Your Shots: Each photo you take is stored in the App\'s private storage on your device as a project, so that you can change its look later. Shots are never uploaded to us or to any cloud service.',
+            'No Location, No Microphone: The App does not add your location to camera shots and does not use the microphone.'
+          ]
+        },
+        {
+          subtitle: '1.3 Automatically Collected Information',
+          items: [
+            'Usage Data: We use Google Firebase Analytics to collect anonymous product events, such as that a preset was applied, a photo was taken with the camera, an export was completed, the purchase screen was viewed, or a purchase was started or completed. This data never contains your photos or any personal information.',
             'Device Information: Device model, operating system version, app version, and language are collected with usage data.',
             'Crash Reports: We use Google Firebase Crashlytics to collect crash reports when the App crashes. A crash report contains the stack trace of the crash, device model, operating system version, app version, and an identifier for your installation. Crash reports are not linked to your identity, never contain your photos, and are used only to find and fix crashes.',
             'Approximate Location: Firebase may derive your approximate country from your IP address. The App does not use GPS and does not access your precise location.',
@@ -30,14 +38,14 @@ function LumoraPrivacyPolicy() {
           ]
         },
         {
-          subtitle: '1.3 Purchase Information',
+          subtitle: '1.4 Purchase Information',
           items: [
             'In-app purchases and subscriptions are processed entirely by Apple through the App Store. We never see or receive your payment details.',
             'RevenueCat receives an anonymous app user ID together with your purchase receipts and transaction history (such as which product was bought and when), so that your purchases can be validated, your Lumora Pro access can be managed, and your purchases can be restored.'
           ]
         },
         {
-          subtitle: '1.4 Information We Do NOT Collect',
+          subtitle: '1.5 Information We Do NOT Collect',
           items: [
             'We do NOT collect your name, email address, or any contact information.',
             'We do NOT upload, view, or analyze your photos or your edits.',
@@ -52,7 +60,7 @@ function LumoraPrivacyPolicy() {
       content: [
         {
           items: [
-            'Provide the App\'s features, including presets, edits, and exports',
+            'Provide the App\'s features, including the camera, presets, edits, and exports',
             'Validate and restore your purchases and manage your Lumora Pro access',
             'Understand how the App is used and improve it',
             'Find and fix crashes and other technical problems, using Crashlytics crash reports',
@@ -176,8 +184,8 @@ function LumoraPrivacyPolicy() {
       kind="Privacy Policy"
       appName="Lumora"
       effectiveDate="November 7, 2026"
-      lastUpdated="November 7, 2026"
-      intro={`Lumora is developed by Enes Günümdoğdu, an individual developer based in Türkiye ("we," "our," or "us"). This Privacy Policy explains what information is collected, how it is used, and how it is protected when you use the Lumora photo editor application for iPhone and iPad (the "App").`}
+      lastUpdated="December 7, 2026"
+      intro={`Lumora is developed by Enes Günümdoğdu, an individual developer based in Türkiye ("we," "our," or "us"). This Privacy Policy explains what information is collected, how it is used, and how it is protected when you use the Lumora photo editor and film camera application for iPhone and iPad (the "App").`}
       sections={sections}
     />
   )

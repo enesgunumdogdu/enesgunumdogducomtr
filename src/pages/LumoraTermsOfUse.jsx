@@ -17,7 +17,7 @@ function LumoraTermsOfUse() {
       title: '2. Description of Service',
       content: [
         {
-          text: 'Lumora is a photo editing application for iPhone and iPad. You pick photos with the iOS photo picker, apply hand-crafted presets and adjustments, and save the result to your Photos library. Your photos and edits are stored only on your device. The App requires no account and works without a server of its own.'
+          text: 'Lumora is a photo editing and film camera application for iPhone and iPad. You pick photos with the iOS photo picker or take them with the in-app camera, apply hand-crafted presets, film effects and adjustments, and save the result to your Photos library. Your photos, shots and edits are stored only on your device. The App requires no account and works without a server of its own.'
         }
       ]
     },
@@ -88,7 +88,7 @@ function LumoraTermsOfUse() {
         },
         {
           subtitle: '5.2 Using Your Edited Photos',
-          text: 'You may use, share, and publish the photos you edit with the App for any lawful purpose. You may not extract, sell, or redistribute the presets themselves.'
+          text: 'You may use, share, and publish the photos you take or edit with the App for any lawful purpose. You may not extract, sell, or redistribute the presets themselves.'
         },
         {
           subtitle: '5.3 Restrictions',
@@ -170,8 +170,8 @@ function LumoraTermsOfUse() {
       kind="Terms of Use"
       appName="Lumora"
       effectiveDate="November 7, 2026"
-      lastUpdated="November 7, 2026"
-      intro={`Please read these Terms of Use ("Terms") carefully before using the Lumora photo editor application for iPhone and iPad (the "App"), developed by Enes Günümdoğdu, an individual developer based in Türkiye ("we," "our," or "us").`}
+      lastUpdated="December 7, 2026"
+      intro={`Please read these Terms of Use ("Terms") carefully before using the Lumora photo editor and film camera application for iPhone and iPad (the "App"), developed by Enes Günümdoğdu, an individual developer based in Türkiye ("we," "our," or "us").`}
       sections={sections}
     />
   )
